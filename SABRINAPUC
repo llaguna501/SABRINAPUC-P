@@ -1,0 +1,57 @@
+import matplotlib.pyplot as plt
+
+produtos = [
+    ["P1", 23.87, 49, 124],
+    ["P2", 62.78, 76, 45],
+    ["P3", 18.34, 45, 98],
+    ["P4", 41.67, 22, 63],
+    ["P5", 10.88, 25, 78],
+    ["P6", 96.27, 20, 140],
+    ["P7", 9.16, 15, 85],
+    ["P8", 15.00, 66, 60]
+]
+
+nomes = [produtos[0][0], produtos[1][0], produtos[2][0], produtos[3][0],
+         produtos[4][0], produtos[5][0], produtos[6][0], produtos[7][0]]
+
+vendidos = [produtos[0][2], produtos[1][2], produtos[2][2], produtos[3][2],
+            produtos[4][2], produtos[5][2], produtos[6][2], produtos[7][2]]
+
+estoque = [produtos[0][3], produtos[1][3], produtos[2][3], produtos[3][3],
+           produtos[4][3], produtos[5][3], produtos[6][3], produtos[7][3]]
+
+print("Consulta de Produtos")
+busca = input("Digite o nome do produto (exemplo: P1, P2, P8): ").upper()
+
+encontrou = False
+
+for p in produtos:
+    if p[0] == busca:
+        encontrou = True
+        receita = p[1] * p[2]
+
+        print("\n--- Resultado da Consulta ---")
+        print("Produto:", p[0])
+        print("Quantidade vendida:", p[2])
+        print("Receita no período: R$", round(receita, 2))
+        print("Quantidade em estoque:", p[3])
+
+if encontrou == False:
+    print("\nProduto não encontrado.")
+
+
+mais_vendido = vendidos.index(max(vendidos))
+
+explode = [0, 0, 0, 0, 0, 0, 0, 0]
+explode[mais_vendido] = 0.1
+
+plt.title("Quantidade Vendida por Produto")
+plt.pie(vendidos, explode=explode)
+plt.legend(nomes)
+plt.show()
+
+
+plt.title("Estoque Atual dos Produtos\nAlunos: Davi, Emerson, Sabrina")
+plt.pie(estoque)
+plt.legend(nomes)
+plt.show()
